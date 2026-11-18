@@ -1,5 +1,5 @@
 {
-  "name": "laravel-app",
+  "name": "sigepat-v02",
   "dockerComposeFile": [
     "../docker-compose.yml"
   ],

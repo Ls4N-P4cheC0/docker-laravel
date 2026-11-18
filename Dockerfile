@@ -32,6 +32,12 @@ RUN apt-get update && apt-get install -y \
     libnss3 \
     && rm -rf /var/lib/apt/lists/*
 
+# 1.1 Ajustes de memoria y tamaño de carga para Cargas Masivas de SIGEPAT
+RUN printf 'upload_max_filesize = 64M\n\
+post_max_size = 64M\n\
+memory_limit = 512M\n\
+max_execution_time = 300\n' > /usr/local/etc/php/conf.d/sigepat-limits.ini
+
 # 2. Extrae Node.js directamente desde la imagen oficial (Método optimizado multi-arch)
 COPY --from=node_source /usr/local/bin/node /usr/local/bin/node
 COPY --from=node_source /usr/local/include/node /usr/local/include/node

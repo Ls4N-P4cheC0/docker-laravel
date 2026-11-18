@@ -22,6 +22,27 @@ services:
     networks:
       - mi_red_desarrollo
 
+  queue:
+    build:
+      context: .
+      args:
+        NODE_IMAGE: ${NODE_IMAGE}
+        PNPM_VERSION: ${PNPM_VERSION}
+        YARN_VERSION: ${YARN_VERSION}
+        COMPOSER_IMAGE: ${COMPOSER_IMAGE}
+        PHP_IMAGE: ${PHP_IMAGE}
+    container_name: laravel-queue
+    command: php artisan queue:work redis --sleep=2 --tries=3 --timeout=600
+    volumes:
+      - ./app:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: always
+    networks:
+      - mi_red_desarrollo
   db:
     image: mysql:8.4
     container_name: laravel-db
@@ -84,4 +105,4 @@ services:
 networks:
   mi_red_desarrollo:
     name: mi_red_desarrollo
-    driver: bridge
+    external: true
