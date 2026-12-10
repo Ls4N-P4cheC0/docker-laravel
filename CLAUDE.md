@@ -71,7 +71,7 @@ El contenedor `laravel-queue` ejecuta `queue:work redis` con el mismo código mo
 ## Pruebas
 
 - Pest 4 (también hay clases estilo PHPUnit en `tests/Feature/<Modulo>/`). `phpunit.xml` usa MySQL real: host `laravel-db`, BD **`sigepat_test`** (debe existir), por lo que las pruebas se ejecutan dentro del contenedor.
-- `RefreshDatabase` solo reinicia la conexión `mysql`. Las pruebas de traspaso/proveedores **escriben en la BD patrimonial real** (`ci2-db`) y limpian manualmente en `tearDown`; si se agregan pruebas así, registrar los IDs creados y borrarlos.
+- `RefreshDatabase` solo reinicia la conexión `mysql`. Las pruebas que escriben en la BD patrimonial (`ci2-db`: traspaso, end-to-end, proveedores) usan además el trait `Tests\Concerns\AislaBasePatrimonial`, que envuelve `mysql_patrimonial` en la transacción de prueba y la revierte siempre (los AUTO_INCREMENT consumidos no se recuperan). Toda prueba nueva que escriba ahí debe usar `RefreshDatabase` + `AislaBasePatrimonial`; no limpiar a mano en `tearDown`.
 - La mayoría de pruebas hacen `$this->seed()` y usan el usuario `admin@segey.gob.mx`.
 
 ## Estado
